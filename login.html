@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 Treasure Hunt Login</h1>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Enter Team ID" required>
+            <input type="password" id="password" placeholder="Enter Password" required>
+            <button type="submit" class="glow-btn">Login</button>
+            <p id="error-message"></p>
+        </form>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="login.js"></script>
+</body>
+</html>
+<!-- Compare this snippet from firebase/test/dashboard.js: -->

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Treasure Hunt</h1>
+        <p id="user-welcome"></p>
+        <button onclick="startClues()">Start Clues</button>
+    </div>
+
+    <script>
+        // Extract the username from the URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('user');
+
+        // Display the username in the welcome message
+        const welcomeMessage = document.getElementById("user-welcome");
+        if (username) {
+            welcomeMessage.textContent = `Hello, Team ${username}! Get ready for the clues.`;
+        } else {
+            welcomeMessage.textContent = 'Welcome! Please log in first.';
+        }
+
+        function startClues() {
+            // Redirect to clues page or show the clues in this page
+            window.location.href = `clues.html?user=${username}`;
+        }
+    </script>
+</body>
+</html>
