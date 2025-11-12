@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Career Assistant</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="user-dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='app.html'">
+                <span class="logo-icon">🎯</span>
+                <span class="logo-text">AI Career Assistant</span>
+            </div>
+            <div class="nav-links">
+                <a href="app.html" class="nav-link">Home</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="resume-reviewer.html" class="nav-link">Resume Reviewer</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div>
+                    <h1 class="user-name" id="userName">Welcome Back!</h1>
+                    <p class="user-email" id="userEmail"></p>
+                </div>
+            </div>
+            <button class="btn-secondary" onclick="signOut()">Logout</button>
+        </div>
+
+        <div class="auth-prompt" id="authPrompt">
+            <div class="auth-card">
+                <h2>Sign In to Access Your Dashboard</h2>
+                <p>Track your progress, save resumes, and review your interview history</p>
+                <button class="btn-primary btn-large" onclick="window.location.href='auth.html'">Sign In</button>
+            </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboardContent" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📄</div>
+                    <div class="stat-value" id="resumeCount">0</div>
+                    <div class="stat-label">Resumes Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔍</div>
+                    <div class="stat-value" id="reviewCount">0</div>
+                    <div class="stat-label">Reviews Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎤</div>
+                    <div class="stat-value" id="interviewCount">0</div>
+                    <div class="stat-label">Interviews Practiced</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="avgInterviewScore">0</div>
+                    <div class="stat-label">Avg Interview Score</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Recent Resumes</h2>
+                        <button class="btn-link" onclick="window.location.href='resume-builder.html'">Create New →</button>
+                    </div>
+                    <div id="resumesList" class="items-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">📄</div>
+                            <p>No resumes yet</p>
+                            <button class="btn-secondary" onclick="window.location.href='resume-builder.html'">Create Your First Resume</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Resume Reviews</h2>
+                        <button class="btn-link" onclick="window.location.href='resume-reviewer.html'">Review Resume →</button>
+                    </div>
+                    <div id="reviewsList" class="items-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">🔍</div>
+                            <p>No reviews yet</p>
+                            <button class="btn-secondary" onclick="window.location.href='resume-reviewer.html'">Review Your Resume</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h2>Interview History</h2>
+                    <button class="btn-link" onclick="window.location.href='interview.html'">Start Interview →</button>
+                </div>
+                <div id="interviewsList" class="items-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎤</div>
+                        <p>No interviews yet</p>
+                        <button class="btn-secondary" onclick="window.location.href='interview.html'">Start Your First Interview</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="window.location.href='resume-builder.html'">
+                        <div class="action-icon">✍️</div>
+                        <div class="action-title">Build Resume</div>
+                        <div class="action-desc">Create a professional resume</div>
+                    </button>
+                    <button class="action-card" onclick="window.location.href='resume-reviewer.html'">
+                        <div class="action-icon">🔍</div>
+                        <div class="action-title">Review Resume</div>
+                        <div class="action-desc">Get AI-powered feedback</div>
+                    </button>
+                    <button class="action-card" onclick="window.location.href='interview.html'">
+                        <div class="action-icon">🎤</div>
+                        <div class="action-title">Practice Interview</div>
+                        <div class="action-desc">Prepare with AI questions</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="user-dashboard.js"></script>
+</body>
+</html>

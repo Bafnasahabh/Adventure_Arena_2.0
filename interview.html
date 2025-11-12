@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Simulator - AI Career Assistant</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='app.html'">
+                <span class="logo-icon">🎯</span>
+                <span class="logo-text">AI Career Assistant</span>
+            </div>
+            <div class="nav-links">
+                <a href="app.html" class="nav-link">Home</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="resume-reviewer.html" class="nav-link">Resume Reviewer</a>
+                <a href="user-dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="interview-container">
+        <div class="setup-section" id="setupSection">
+            <div class="setup-header">
+                <h1 class="page-title">AI Interview Simulator</h1>
+                <p class="page-subtitle">Practice with AI-generated interview questions tailored to your role. Get real-time feedback to improve your interview skills.</p>
+            </div>
+
+            <div class="setup-card">
+                <h2>Setup Your Interview</h2>
+                
+                <div class="form-group">
+                    <label for="jobRole">Job Role *</label>
+                    <select id="jobRole">
+                        <option value="">Select a role...</option>
+                        <option value="software-engineer">Software Engineer</option>
+                        <option value="data-scientist">Data Scientist</option>
+                        <option value="product-manager">Product Manager</option>
+                        <option value="ux-designer">UX/UI Designer</option>
+                        <option value="marketing-manager">Marketing Manager</option>
+                        <option value="sales-representative">Sales Representative</option>
+                        <option value="business-analyst">Business Analyst</option>
+                        <option value="project-manager">Project Manager</option>
+                        <option value="devops-engineer">DevOps Engineer</option>
+                        <option value="frontend-developer">Frontend Developer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experienceLevel">Experience Level *</label>
+                    <select id="experienceLevel">
+                        <option value="">Select level...</option>
+                        <option value="entry">Entry Level (0-2 years)</option>
+                        <option value="mid">Mid Level (3-5 years)</option>
+                        <option value="senior">Senior Level (6+ years)</option>
+                        <option value="lead">Lead/Manager</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interviewType">Interview Type *</label>
+                    <select id="interviewType">
+                        <option value="">Select type...</option>
+                        <option value="behavioral">Behavioral</option>
+                        <option value="technical">Technical</option>
+                        <option value="mixed">Mixed (Behavioral + Technical)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionCount">Number of Questions</label>
+                    <select id="questionCount">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary btn-large" onclick="startInterview()">Start Interview</button>
+            </div>
+
+            <div class="tips-section">
+                <h3>💡 Interview Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🎯</div>
+                        <h4>Be Specific</h4>
+                        <p>Use concrete examples and quantifiable results</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">⭐</div>
+                        <h4>STAR Method</h4>
+                        <p>Structure answers: Situation, Task, Action, Result</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">💬</div>
+                        <h4>Clear Communication</h4>
+                        <p>Speak clearly and maintain good pace</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🤔</div>
+                        <h4>Think Before Speaking</h4>
+                        <p>Take a moment to organize your thoughts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="interview-section" id="interviewSection" style="display: none;">
+            <div class="interview-header">
+                <div class="interview-info">
+                    <h2 id="interviewTitle">Interview in Progress</h2>
+                    <div class="interview-meta">
+                        <span id="roleDisplay"></span>
+                        <span id="progressDisplay"></span>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="endInterview()">End Interview</button>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">Question <span id="currentQuestionNum">1</span> of <span id="totalQuestions">10</span></div>
+                <div class="question-text" id="questionText"></div>
+                <div class="question-type" id="questionType"></div>
+            </div>
+
+            <div class="answer-section">
+                <h3>Your Answer</h3>
+                <textarea id="answerInput" rows="8" placeholder="Type your answer here... Be specific and use examples."></textarea>
+                <div class="answer-actions">
+                    <button class="btn-secondary" onclick="skipQuestion()">Skip Question</button>
+                    <button class="btn-primary" onclick="submitAnswer()">Submit Answer →</button>
+                </div>
+            </div>
+
+            <div class="feedback-section" id="feedbackSection" style="display: none;">
+                <h3>AI Feedback</h3>
+                <div class="feedback-content" id="feedbackContent"></div>
+                <div class="feedback-score">
+                    <div class="score-label">Answer Quality</div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="scoreFill"></div>
+                    </div>
+                    <div class="score-value" id="scoreValue">0/10</div>
+                </div>
+                <button class="btn-primary" onclick="nextQuestion()">Next Question →</button>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h1>Interview Complete! 🎉</h1>
+                <p>Here's your performance summary</p>
+            </div>
+
+            <div class="results-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="avgScore">0</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="answeredCount">0</div>
+                    <div class="stat-label">Questions Answered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="totalTime">0m</div>
+                    <div class="stat-label">Total Time</div>
+                </div>
+            </div>
+
+            <div class="results-details">
+                <h3>Question-by-Question Review</h3>
+                <div id="questionReview"></div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn-primary" onclick="resetInterview()">Start New Interview</button>
+                <button class="btn-secondary" onclick="window.location.href='user-dashboard.html'">View Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="interview.js"></script>
+</body>
+</html>

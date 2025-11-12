@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Assistant - Resume Builder & Interview Prep</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <span class="logo-text">AI Career Assistant</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="user-dashboard.html" class="nav-link">Dashboard</a>
+                <button id="logoutBtn" class="btn-secondary" style="display: none;">Logout</button>
+                <button id="loginBtn" class="btn-primary" onclick="window.location.href='auth.html'">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Land Your Dream Job with AI-Powered Tools</h1>
+            <p class="hero-subtitle">Build professional resumes, get expert feedback, and ace your interviews with our AI assistant</p>
+            <div class="hero-buttons">
+                <button class="btn-large btn-primary" onclick="window.location.href='resume-builder.html'">Build Resume</button>
+                <button class="btn-large btn-secondary" onclick="window.location.href='interview.html'">Practice Interview</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card">
+                <div class="card-icon">📄</div>
+                <div class="card-text">Professional Resumes</div>
+            </div>
+            <div class="floating-card delay-1">
+                <div class="card-icon">🤖</div>
+                <div class="card-text">AI-Powered Analysis</div>
+            </div>
+            <div class="floating-card delay-2">
+                <div class="card-icon">💼</div>
+                <div class="card-text">Interview Practice</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Powerful Features to Boost Your Career</h2>
+            <p class="section-subtitle">Everything you need to stand out in the job market</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" onclick="window.location.href='resume-builder.html'">
+                <div class="feature-icon">✍️</div>
+                <h3 class="feature-title">Resume Builder</h3>
+                <p class="feature-description">Create professional, ATS-friendly resumes with our intuitive builder. Choose from multiple templates and export to PDF.</p>
+                <button class="btn-feature">Start Building →</button>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='resume-reviewer.html'">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">Resume Reviewer</h3>
+                <p class="feature-description">Get AI-powered feedback on your resume. Analyze grammar, keywords, formatting, and ATS compatibility instantly.</p>
+                <button class="btn-feature">Review Resume →</button>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='interview.html'">
+                <div class="feature-icon">🎤</div>
+                <h3 class="feature-title">Interview Simulator</h3>
+                <p class="feature-description">Practice with AI-generated interview questions tailored to your role. Get real-time feedback on your answers.</p>
+                <button class="btn-feature">Start Practice →</button>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='user-dashboard.html'">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Progress Dashboard</h3>
+                <p class="feature-description">Track your progress, save multiple resumes, and review your interview performance history.</p>
+                <button class="btn-feature">View Dashboard →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose AI Career Assistant?</h2>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-number">01</div>
+                <h4>AI-Powered Intelligence</h4>
+                <p>Leverage cutting-edge AI to optimize your resume and interview responses</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-number">02</div>
+                <h4>ATS Optimization</h4>
+                <p>Ensure your resume passes Applicant Tracking Systems with our analysis</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-number">03</div>
+                <h4>Real-Time Feedback</h4>
+                <p>Get instant, actionable feedback to improve your job application materials</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-number">04</div>
+                <h4>Role-Specific Practice</h4>
+                <p>Practice interviews tailored to your specific job role and industry</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>AI Career Assistant</h4>
+                <p>Empowering job seekers with AI-powered tools</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="resume-builder.html">Resume Builder</a>
+                <a href="resume-reviewer.html">Resume Reviewer</a>
+                <a href="interview.html">Interview Practice</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#help">Help Center</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Career Assistant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
